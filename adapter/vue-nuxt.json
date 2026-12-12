@@ -1,0 +1,97 @@
+{
+  "id": "vue-nuxt",
+  "name": "Vue and Nuxt",
+  "version": "1.0.0",
+  "tier": 1,
+  "description": "Vue 3 single-file components on Vite, and Nuxt.",
+  "detect": {
+    "files": [
+      "nuxt.config.{ts,js,mjs}",
+      "vite.config.{js,ts,mjs}"
+    ],
+    "deps": [
+      "vue",
+      "nuxt"
+    ],
+    "weights": {
+      "file": 0.2,
+      "dep": 0.5
+    }
+  },
+  "devServer": {
+    "command": "npm run dev",
+    "url": "http://localhost:5173",
+    "alternatives": [
+      {
+        "when": "nuxt.config.{ts,js,mjs}",
+        "command": "npm run dev",
+        "url": "http://localhost:3000"
+      },
+      {
+        "when": "pnpm-lock.yaml",
+        "command": "pnpm run dev"
+      },
+      {
+        "when": "yarn.lock",
+        "command": "yarn dev"
+      },
+      {
+        "when": "bun.lock{,b}",
+        "command": "bun run dev"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "devtools",
+      "hook": "vue-file"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "components/**/*.vue",
+      "src/components/**/*.vue"
+    ],
+    "exclude": [
+      "**/*.spec.*"
+    ],
+    "kind": "vue-component"
+  },
+  "styling": [
+    {
+      "glob": "*.vue",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "assets/css/main.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "npm run build"
+    ],
+    "outputGlobs": [
+      "dist/**/*.{js,html}",
+      ".output/public/**/*.{js,html}"
+    ]
+  },
+  "promote": {
+    "routeFile": "pages/{route}.vue",
+    "indexFile": "pages/index.vue",
+    "componentFile": "components/{name}.vue",
+    "assetDir": "public/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "public/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "assets/css/fonts.css",
+    "motion": "css",
+    "rules": "Write <script setup lang=\"ts\"> single-file components. Nuxt auto-imports components from components/. Reuse components from components.json."
+  },
+  "editRulesFile": "skills/vue-nuxt-design/SKILL.md"
+}

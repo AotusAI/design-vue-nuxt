@@ -1,0 +1,21 @@
+{
+  "adapter": "vue-nuxt",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "pages/index.vue:3"
+        },
+        {
+          "id": "price",
+          "expect": "components/PriceCard.vue:3"
+        }
+      ]
+    }
+  ],
+  "production": {
+    ".output/public/index.html": "<!doctype html><main><h1>Hello from Nuxt</h1></main>\n"
+  }
+}
