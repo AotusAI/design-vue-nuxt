@@ -1,6 +1,6 @@
 {
   "name": "design-vue-nuxt",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Design Mode adapter for Vue and Nuxt: detection, dev server, click to source, edit rules and the production strip check.",
   "author": {
     "name": "Aotus"
